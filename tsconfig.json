@@ -28,7 +28,7 @@
     "paths": {
       "@/*": ["src/*"]
     },
-    "types": ["node", "three"]
+    "types": ["node", "three", "@dimforge/rapier3d"]
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]
