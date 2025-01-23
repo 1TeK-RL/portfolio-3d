@@ -29,24 +29,23 @@ scene.add(directionalLight);
 
 let currentCameraPosition: number = 0;
 const cameraPositions: THREE.Vector3[] = [
-    new THREE.Vector3(0, 0, 5),
-    new THREE.Vector3(5, 0, 0),
-    new THREE.Vector3(0, 0, -5),
-    new THREE.Vector3(-5, 0, 0),
+    new THREE.Vector3(0, 0, 2.5),
+    new THREE.Vector3(2.5, 0, 0),
+    new THREE.Vector3(0, 0, -2.5),
+    new THREE.Vector3(-2.5, 0, 0),
     new THREE.Vector3(0, 2.5, 0),
-    new THREE.Vector3(0, -5, 0)
+    new THREE.Vector3(0, -2.5, 0)
 ];
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(cameraPositions[0].x, cameraPositions[0].y, cameraPositions[0].z);
-currentCameraPosition = 0;
+camera.position.set(0, 2.5, 0);
+currentCameraPosition = 4;
 camera.lookAt(0, 0, 0);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0, 0);
 controls.enableDamping = true;
 
 scene.add(camera);
-
 
 const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(9, 9, 1, 1),
@@ -61,89 +60,55 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
-
 const cube = new Cube(scene);
-cube.showFace5();
 
+let isMouseDown = false;
+
+
+console.log(currentCameraPosition);
 
 animate();
+
+console.log(currentCameraPosition);
 
 function animate() {
     requestAnimationFrame(animate);
 
     controls.update();
 
-    camera.position.lerp(cameraPositions[currentCameraPosition], 0.01);
+    if (!isMouseDown) {
+        camera.position.lerp(cameraPositions[currentCameraPosition], 0.01);
+    }
 
     renderer.render(scene, camera);
 }
 
-// function changePositionCamera(i: number) {
-//     camera.position.set(cameraPositions[i].x, cameraPositions[i].y, cameraPositions[i].z);
-// }
+function getClosestPosition() {
+    let closestIndex = 0;
+    let closestDistance = camera.position.distanceTo(cameraPositions[0]);
+
+    for (let i = 1; i < cameraPositions.length; i++) {
+        const distance = camera.position.distanceTo(cameraPositions[i]);
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = i;
+        }
+    }
+
+    currentCameraPosition = closestIndex;
+}
+
+window.addEventListener("mousedown", () => {
+    isMouseDown = true;
+});
+
+window.addEventListener("mouseup", () => {
+    getClosestPosition();
+    isMouseDown = false;
+});
 
 window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
 });
-
-const topButton = document.getElementById("top-button");
-if (topButton) {
-    topButton.addEventListener("click", () => {
-        if (currentCameraPosition == 4) {
-            currentCameraPosition = 0;
-        } else if (currentCameraPosition == 5) {
-            currentCameraPosition = 0;
-        } else {
-            currentCameraPosition = 4;
-        }
-        // changePositionCamera(currentCameraPosition);
-    });
-}
-
-const bottomButton = document.getElementById("bottom-button");
-if (bottomButton) {
-    bottomButton.addEventListener("click", () => {
-        if (currentCameraPosition == 4) {
-            currentCameraPosition = 0;
-        } else if (currentCameraPosition == 5) {
-            currentCameraPosition = 0;
-        } else {
-            currentCameraPosition = 5;
-        }
-        // changePositionCamera(currentCameraPosition);
-    });
-}
-
-const leftButton = document.getElementById("left-button");
-if (leftButton) {
-    leftButton.addEventListener("click", () => {
-        if (currentCameraPosition == 4) {
-            currentCameraPosition = 0;
-        } else if (currentCameraPosition == 5) {
-            currentCameraPosition = 0;
-        } else if (currentCameraPosition == 0) {
-            currentCameraPosition = 3;
-        } else {
-            currentCameraPosition = currentCameraPosition - 1;
-        }
-        // changePositionCamera(currentCameraPosition);
-    });
-}
-
-const rightButton = document.getElementById("right-button");
-if (rightButton) {
-    rightButton.addEventListener("click", () => {
-        if (currentCameraPosition == 4) {
-            currentCameraPosition = 0;
-        } else if (currentCameraPosition == 5) {
-            currentCameraPosition = 0;
-        } else if (currentCameraPosition == 3) {
-            currentCameraPosition = 0;
-        } else {
-            currentCameraPosition = currentCameraPosition + 1;
-        }
-        // changePositionCamera(currentCameraPosition);
-    });
-}
