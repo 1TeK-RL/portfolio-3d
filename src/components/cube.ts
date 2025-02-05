@@ -6,7 +6,7 @@ export class Cube {
         const loader = new GLTFLoader();
         loader.load(
             // resource URL
-            'assets/cube1.gltf',
+            '/assets/cube1.gltf',
             // called when the resource is loaded
             function (gltf) {
 
