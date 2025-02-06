@@ -12,7 +12,7 @@ document.body.appendChild(renderer.domElement);
 
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x232323);
+scene.background = new THREE.Color(0x87CEEB);
 
 
 const ambientLight: THREE.AmbientLight = new THREE.AmbientLight(0xffffff, 1);
@@ -29,12 +29,12 @@ scene.add(directionalLight);
 
 let currentCameraPosition: number = 0;
 const cameraPositions: THREE.Vector3[] = [
-    new THREE.Vector3(0, 0, 2.5),
-    new THREE.Vector3(2.5, 0, 0),
-    new THREE.Vector3(0, 0, -2.5),
-    new THREE.Vector3(-2.5, 0, 0),
-    new THREE.Vector3(0, 2.5, 0),
-    new THREE.Vector3(0, -2.5, 0)
+  new THREE.Vector3(0, 0, 2.5),
+  new THREE.Vector3(2.5, 0, 0),
+  new THREE.Vector3(0, 0, -2.5),
+  new THREE.Vector3(-2.5, 0, 0),
+  new THREE.Vector3(0, 2.5, 0),
+  new THREE.Vector3(0, -2.5, 0)
 ];
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -48,12 +48,12 @@ controls.enableDamping = true;
 scene.add(camera);
 
 const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(9, 9, 1, 1),
-    new THREE.ShadowMaterial({
-        color: 0x000000,
-        opacity: 0.25,
-        side: THREE.DoubleSide,
-    })
+  new THREE.PlaneGeometry(9, 9, 1, 1),
+  new THREE.ShadowMaterial({
+    color: 0x000000,
+    opacity: 0.25,
+    side: THREE.DoubleSide,
+  })
 );
 ground.position.y = -5;
 ground.rotation.x = -Math.PI / 2;
@@ -72,43 +72,43 @@ animate();
 console.log(currentCameraPosition);
 
 function animate() {
-    requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 
-    controls.update();
+  controls.update();
 
-    if (!isMouseDown) {
-        camera.position.lerp(cameraPositions[currentCameraPosition], 0.01);
-    }
+  if (!isMouseDown) {
+    camera.position.lerp(cameraPositions[currentCameraPosition], 0.01);
+  }
 
-    renderer.render(scene, camera);
+  renderer.render(scene, camera);
 }
 
 function getClosestPosition() {
-    let closestIndex = 0;
-    let closestDistance = camera.position.distanceTo(cameraPositions[0]);
+  let closestIndex = 0;
+  let closestDistance = camera.position.distanceTo(cameraPositions[0]);
 
-    for (let i = 1; i < cameraPositions.length; i++) {
-        const distance = camera.position.distanceTo(cameraPositions[i]);
-        if (distance < closestDistance) {
-            closestDistance = distance;
-            closestIndex = i;
-        }
+  for (let i = 1; i < cameraPositions.length; i++) {
+    const distance = camera.position.distanceTo(cameraPositions[i]);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = i;
     }
+  }
 
-    currentCameraPosition = closestIndex;
+  currentCameraPosition = closestIndex;
 }
 
 window.addEventListener("mousedown", () => {
-    isMouseDown = true;
+  isMouseDown = true;
 });
 
 window.addEventListener("mouseup", () => {
-    getClosestPosition();
-    isMouseDown = false;
+  getClosestPosition();
+  isMouseDown = false;
 });
 
 window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
 });
