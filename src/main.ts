@@ -59,7 +59,7 @@ scene.add(camera);
 
 const cube = new Cube(scene);
 
-let isMouseDown = false;
+let isInputDown = false;
 
 // Test Shader
 const skyGeo = new THREE.SphereGeometry(100, 32, 32);
@@ -103,7 +103,7 @@ function animate() {
 
   controls.update();
 
-  if (!isMouseDown) {
+  if (!isInputDown) {
     camera.position.lerp(cameraPositions[currentCameraPosition], 0.01);
   }
 
@@ -126,12 +126,21 @@ function getClosestPosition() {
 }
 
 window.addEventListener("mousedown", () => {
-  isMouseDown = true;
+  isInputDown = true;
 });
 
 window.addEventListener("mouseup", () => {
   getClosestPosition();
-  isMouseDown = false;
+  isInputDown = false;
+});
+
+window.addEventListener("touchstart", () => {
+  isInputDown = true;
+});
+
+window.addEventListener("touchend", () => {
+  getClosestPosition();
+  isInputDown = false;
 });
 
 window.addEventListener("resize", () => {
