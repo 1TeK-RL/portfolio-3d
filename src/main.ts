@@ -22,7 +22,7 @@ dl1.shadow.mapSize.height = 2048;
 dl1.shadow.normalBias = 0.01;
 scene.add(dl1);
 
-const dl2 = new THREE.DirectionalLight(0xffffff, 4);
+const dl2 = new THREE.DirectionalLight(0xffffff, 2.5);
 dl2.position.set(5, 8, 5);
 dl2.lookAt(0, 1, 0);
 dl2.castShadow = true;
@@ -31,7 +31,7 @@ dl2.shadow.mapSize.height = 2048;
 dl2.shadow.normalBias = 0.01;
 scene.add(dl2);
 
-const hemilight: THREE.HemisphereLight = new THREE.HemisphereLight(new THREE.Color(0xd0e6f0), new THREE.Color(0xd2b06a), 1.5);
+const hemilight: THREE.HemisphereLight = new THREE.HemisphereLight(new THREE.Color(0xd0e6f0), new THREE.Color(0xd2b06a), 2);
 scene.add(hemilight);
 
 let currentCameraPosition: number = 0;
@@ -79,7 +79,7 @@ const skyMat = new THREE.ShaderMaterial({
         varying vec3 vWorldPosition;
         void main() {
             float h = normalize(vWorldPosition).y; // Valeur de -1 (bas) à 1 (haut)
-            h = smoothstep(-0.2, 0.6, h); // Modifie la transition : bas (moins de place), haut (plus étendu)
+            h = smoothstep(-0.2, 0.3, h); // Modifie la transition : bas (moins de place), haut (plus étendu)
             gl_FragColor = vec4(mix(bottomColor, topColor, h), 1.0);
         }
     `,
