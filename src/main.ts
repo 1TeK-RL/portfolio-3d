@@ -3,35 +3,32 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { Cube } from "./components/cube.ts";
 
 
-
 const renderer: THREE.WebGLRenderer = new THREE.WebGLRenderer({ antialias: true, });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(devicePixelRatio);
 document.body.appendChild(renderer.domElement);
-
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87CEEB);
 
-const dl1 = new THREE.DirectionalLight(0xffffff, 1);
-dl1.position.set(-5, 8, -6);
+const dl1 = new THREE.DirectionalLight(0xffffff, 0);
+dl1.position.set(-5, 8, -5);
 dl1.lookAt(0, 1, 0);
 dl1.castShadow = true;
-dl1.shadow.mapSize.width = 1024;
-dl1.shadow.mapSize.height = 1024;
-dl1.shadow.camera.near = 0.1;
-dl1.shadow.camera.far = 100;
+dl1.shadow.mapSize.width = 2048;
+dl1.shadow.mapSize.height = 2048;
+dl1.shadow.normalBias = 0.01;
 scene.add(dl1);
 
-const dl2 = new THREE.DirectionalLight(0xffffff, 1);
-dl2.position.set(5, 8, 6);
+const dl2 = new THREE.DirectionalLight(0xffffff, 4);
+dl2.position.set(5, 8, 5);
 dl2.lookAt(0, 1, 0);
 dl2.castShadow = true;
-dl2.shadow.mapSize.width = 1024;
-dl2.shadow.mapSize.height = 1024;
-dl2.shadow.camera.near = 0.1;
-dl2.shadow.camera.far = 100;
+dl2.shadow.mapSize.width = 2048;
+dl2.shadow.mapSize.height = 2048;
+dl2.shadow.normalBias = 0.01;
 scene.add(dl2);
 
 const hemilight: THREE.HemisphereLight = new THREE.HemisphereLight(new THREE.Color(0xd0e6f0), new THREE.Color(0xd2b06a), 1.5);

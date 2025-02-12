@@ -19,8 +19,14 @@ export class Cube {
 
                 gltf.scene.traverse((child) => {
                     if (child instanceof THREE.Mesh) {
-                        child.castShadow = true;
                         child.receiveShadow = true;
+                        child.castShadow = true;
+                        console.log(child);
+                        if (child.userData && child.userData.Type) {
+                            if (child.userData.Type === 'disableCast') {
+                                child.castShadow = false;
+                            }
+                        }
                     }
                 });
             },

@@ -4,9 +4,7 @@ Bienvenue dans portfolio-3d.
 
 ## TODO
 
-- Architecturer le projet
-- Finir les points de caméra pour les lerp
-- Désactiver les autres clicks sur l'orbit control
-- Assets 3D:
-  -> Faire le cube
-  -> Skybox
+- Finir le modèle 3D du cube
+- Ajouter nuage qui bouge horizontalement par rapport à la caméra + finir skybox
+- Bien mettre et paramétrer les lumières
+- Et pk pas petit effet sur le feu de camp ou meme skybox différente en fonction de chaque face mais peut etre plus tard
