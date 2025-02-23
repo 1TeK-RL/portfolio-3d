@@ -1,19 +1,15 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import { Cube } from "./components/cube.ts";
+import { Renderer } from "./core/renderer.ts";
 
 
-const renderer: THREE.WebGLRenderer = new THREE.WebGLRenderer({ antialias: true, });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.setPixelRatio(devicePixelRatio);
-document.body.appendChild(renderer.domElement);
+const renderer: Renderer = new Renderer();
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87CEEB);
 
-const dl1 = new THREE.DirectionalLight(0xffffff, 0);
+const dl1 = new THREE.DirectionalLight(0xffffff, 2.5);
 dl1.position.set(-5, 8, -5);
 dl1.lookAt(0, 1, 0);
 dl1.castShadow = true;
@@ -31,7 +27,7 @@ dl2.shadow.mapSize.height = 2048;
 dl2.shadow.normalBias = 0.01;
 scene.add(dl2);
 
-const hemilight: THREE.HemisphereLight = new THREE.HemisphereLight(new THREE.Color(0xd0e6f0), new THREE.Color(0xd2b06a), 2);
+const hemilight: THREE.HemisphereLight = new THREE.HemisphereLight(new THREE.Color(0xd0e6f0), new THREE.Color(0xe8d6b0), 2);
 scene.add(hemilight);
 
 let currentCameraPosition: number = 0;
@@ -88,12 +84,7 @@ const skyMat = new THREE.ShaderMaterial({
 const sky = new THREE.Mesh(skyGeo, skyMat);
 scene.add(sky);
 
-
-console.log(currentCameraPosition);
-
 animate();
-
-console.log(currentCameraPosition);
 
 function animate() {
   requestAnimationFrame(animate);

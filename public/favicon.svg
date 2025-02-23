@@ -1,0 +1,14 @@
+<svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Définition du dégradé -->
+    <defs>
+        <linearGradient id="gradient" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#00aaff"/> <!-- Bleu ciel -->
+            <stop offset="100%" stop-color="#ffd700"/> <!-- Jaune doux -->
+        </linearGradient>
+    </defs>
+
+    <!-- Texte avec la police sans serif et le dégradé appliqué -->
+    <text x="50%" y="65%" font-size="150" text-anchor="middle" fill="url(#gradient)" font-family="Arial, sans-serif" font-weight="bold" dominant-baseline="middle" alignment-baseline="middle">
+        RL
+    </text>
+</svg>

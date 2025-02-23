@@ -1,10 +1,18 @@
-# Portfolio 3D
+# TODO
 
-Bienvenue dans portfolio-3d.
+- Clean projet & scene
 
-## TODO
+- Refaire documents :
+  -> CV
+  -> Lettre de motivation
+  
+- Envoyer / Poster :
+  -> Envoi au mec des Gobelins
+  -> Post LinkedIn
+  -> Renvoi des mails aux boites
 
-- Finir le modèle 3D du cube
-- Ajouter nuage qui bouge horizontalement par rapport à la caméra + finir skybox
-- Bien mettre et paramétrer les lumières
-- Et pk pas petit effet sur le feu de camp ou meme skybox différente en fonction de chaque face mais peut etre plus tard
+- Plus tard :
+  -> Loading screen
+  -> Ajouter nuage
+  -> Ajout firecamp
+  -> ...
