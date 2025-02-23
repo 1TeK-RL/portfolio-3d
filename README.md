@@ -1,18 +1,11 @@
-# TODO
+# Portfolio 3D
 
-- Clean projet & scene
+First portfolio to be able to present myself with a cool support.
 
-- Refaire documents :
-  -> CV
-  -> Lettre de motivation
-  
-- Envoyer / Poster :
-  -> Envoi au mec des Gobelins
-  -> Post LinkedIn
-  -> Renvoi des mails aux boites
-
-- Plus tard :
-  -> Loading screen
-  -> Ajouter nuage
-  -> Ajout firecamp
-  -> ...
+# Coming Features:
+ - Link
+ - Better experience for mobile
+ - Loading screen & general loader
+ - Add clouds
+ - Add fire
+ - ...
