@@ -1,19 +1,27 @@
 import * as THREE from 'three';
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 export class Cube {
     constructor(scene: THREE.Scene) {
         // Créer un GLTFLoader
         const loader = new GLTFLoader();
 
+        // Créer un DRACOLoader
+        const dracoLoader = new DRACOLoader();
+        // Spécifie le chemin vers les fichiers décompressés de Draco (par exemple, draco_decoder.js)
+        dracoLoader.setDecoderPath('/draco/');
+        // Attacher le DRACOLoader au GLTFLoader
+        loader.setDRACOLoader(dracoLoader);
+
         loader.load(
             // Chemin du fichier GLB compressé avec Draco
-            '/models/cube_0_5_0(2).glb',
+            '/models/cube_0_5_0.glb',
             // Appelé lorsque le modèle est chargé avec succès
-            function (gltf) {
-                scene.add(gltf.scene);
+            function (glb) {
+                scene.add(glb.scene);
 
-                gltf.scene.traverse((child) => {
+                glb.scene.traverse((child) => {
                     if (child instanceof THREE.Mesh) {
                         child.receiveShadow = true;
                         child.castShadow = true;

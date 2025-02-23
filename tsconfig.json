@@ -30,6 +30,6 @@
     },
     "types": ["node", "three", "@dimforge/rapier3d"]
   },
-  "include": ["src", "vite-env.d.ts"],
+  "include": ["src", "vite-env.d.ts", "public/draco"],
   "exclude": ["node_modules", "dist"]
 }
