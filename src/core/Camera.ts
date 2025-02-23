@@ -109,13 +109,12 @@ export class Camera {
 
     /**
      * Called each frame
-     * @param deltaTime deltaTime
      */
-    public update(deltaTime: number): void {
-        this._orbitControls.update(deltaTime);
+    public update(): void {
+        this._orbitControls.update();
 
         if (!this._isInputDown) {
-            this._camera.position.lerp(this._presetPositions[this._currentPosition], 1.25 * deltaTime);
+            this._camera.position.lerp(this._presetPositions[this._currentPosition], 0.01);
         }
     }
 };

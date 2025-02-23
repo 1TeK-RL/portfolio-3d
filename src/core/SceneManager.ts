@@ -41,8 +41,8 @@ export class SceneManager {
      * Called each frame
      * @param deltaTime of the animation loop
      */
-    public update(deltaTime: number): void {
-        this._lights.update(deltaTime);
-        this._skybox.update(deltaTime);
+    public update(): void {
+        this._lights.update();
+        this._skybox.update();
     }
 }

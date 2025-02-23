@@ -40,7 +40,7 @@ export class Lights {
      * Called each frame
      * @param deltaTime of the animation loop
      */
-    public update(_deltaTime: number) {
+    public update() {
 
     }
 }

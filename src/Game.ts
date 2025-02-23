@@ -6,7 +6,6 @@ import * as THREE from 'three';
 /**
  * Initialization of the game
  */
-const clock: THREE.Clock = new THREE.Clock();
 const renderer: Renderer = new Renderer();
 const camera: Camera = new Camera(renderer.domElement);
 const sceneManager: SceneManager = new SceneManager()
@@ -82,18 +81,8 @@ window.addEventListener('click', onMouseClick, false);
  * Animation loop of the game
  */
 renderer.setAnimationLoop(() => {
-    const deltaTime = clock.getDelta();
-    camera.update(deltaTime);
-    sceneManager.update(deltaTime);
+    camera.update();
+    sceneManager.update();
 
     renderer.render(sceneManager.scene, camera.get);
-});
-
-/**
- * Restart the clock when alt-tab
- */
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
-        clock.start();
-    }
 });
