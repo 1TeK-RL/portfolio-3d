@@ -1,6 +1,6 @@
-import { Renderer } from './core/Renderer.ts';
-import { Camera } from './core/Camera.ts';
-import { SceneManager } from './core/SceneManager.ts';
+import { Renderer } from '@/core/Renderer.ts';
+import { Camera } from '@/core/Camera.ts';
+import { SceneManager } from '@/core/SceneManager.ts';
 import * as THREE from 'three';
 
 /**
