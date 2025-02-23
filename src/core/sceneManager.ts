@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import { Lights } from "./Lights";
-import { Skybox } from "../components/Skybox";
-import { Cube } from "../components/Cube";
+import { Lights } from "./Lights.ts";
+import { Skybox } from "../components/Skybox.ts";
+import { Cube } from "../components/Cube.ts";
 
 /**
  * Scene Manager
