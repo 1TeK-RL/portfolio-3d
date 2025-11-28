@@ -9,6 +9,7 @@ import * as THREE from 'three';
 const renderer: Renderer = new Renderer();
 const camera: Camera = new Camera(renderer.domElement);
 const sceneManager: SceneManager = new SceneManager()
+const clock: THREE.Clock = new THREE.Clock();
 
 //////////////////////////////////////////////////////////////
 const boxGeometry = new THREE.BoxGeometry(0.11, 0.1, 0.11);
@@ -81,7 +82,9 @@ window.addEventListener('click', onMouseClick, false);
  * Animation loop of the game
  */
 renderer.setAnimationLoop(() => {
-    camera.update();
+    const deltaTime: number = clock.getDelta();
+
+    camera.update(deltaTime);
     sceneManager.update();
 
     renderer.render(sceneManager.scene, camera.get);

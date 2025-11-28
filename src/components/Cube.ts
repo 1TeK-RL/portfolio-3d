@@ -16,12 +16,13 @@ export class Cube {
 
         loader.load(
             // Chemin du fichier GLB compressé avec Draco
-            '/models/cube_0_5_0.glb',
+            '/models/cube_1.0_v1.glb',
             // Appelé lorsque le modèle est chargé avec succès
             function (glb) {
                 scene.add(glb.scene);
 
                 glb.scene.traverse((child) => {
+                    console.log(child.name)
                     if (child instanceof THREE.Mesh) {
                         child.receiveShadow = true;
                         child.castShadow = true;
@@ -37,5 +38,9 @@ export class Cube {
                 console.error('An error happened', error);
             }
         );
+
+
     }
+
+
 }
